@@ -1,6 +1,7 @@
 // ===== 귀요미 용돈 기록장 서비스워커 =====
 // 앱을 고친 뒤 다시 올릴 때는 아래 버전 숫자를 하나 올려 주세요. (v1 → v2)
-const CACHE_NAME = 'pocket-money-v3';
+const CACHE_PREFIX = 'pocket-money-kid-';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 
 // 처음 설치할 때 미리 저장해 둘 내 파일들 (오프라인용)
 const CORE_FILES = [
@@ -26,7 +27,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => (k.startsWith(CACHE_PREFIX) || /^pocket-money-v\d+$/.test(k)) && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
